@@ -1,0 +1,28 @@
+# --- Build Artifacts (Generated files) ---
+/target/
+/out/
+/build/
+
+# --- Eclipse IDE Files ---
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+
+# --- IntelliJ IDEA Files ---
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# --- VS Code Files (Just in case) ---
+.vscode/
+
+# --- OS Junk ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+HELP.md

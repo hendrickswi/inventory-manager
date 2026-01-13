@@ -1,0 +1,21 @@
+body { 
+	padding: 0;
+	background-color: #f8f9fa; 
+}
+	
+.card { 
+	margin-bottom: 20px;
+	box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+
+img {
+	height: auto;
+	width: 500px;
+	display: block;
+}
+
+@media (max-width : 550px) {
+	img {
+		width: 75vw;
+	}
+}
