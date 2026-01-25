@@ -1,9 +1,7 @@
 package com.ekksdee.inventory_manager.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -20,6 +18,11 @@ public class Item {
 	
 	@Min(value = 0, message = "Price must be >= 0")
 	private double price;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "user_id")
+	@JsonIgnore
+	private User owner;
 	
 	public Item() {
 		
@@ -38,4 +41,6 @@ public class Item {
 	public void setQuantity(int quantity) { this.quantity = quantity; }
 	public double getPrice() { return price; }
 	public void setPrice(double price) { this.price = price; }
+	public User getOwner() { return this.owner; }
+	public void setOwner(User owner) { this.owner = owner;}
 }
