@@ -19,3 +19,8 @@ img {
 		width: 75vw;
 	}
 }
+
+.login-card {
+	max-width: 400px;
+	width: 100%;
+}

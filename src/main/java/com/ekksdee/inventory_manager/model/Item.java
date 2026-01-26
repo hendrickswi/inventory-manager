@@ -1,5 +1,6 @@
 package com.ekksdee.inventory_manager.model;
 
+import com.ekksdee.inventory_manager.model.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
@@ -24,9 +25,7 @@ public class Item {
 	@JsonIgnore
 	private User owner;
 	
-	public Item() {
-		
-	}
+	public Item() {}
 	
 	public Item(String name, int quantity, double price) {
 		this.name = name;

@@ -1,12 +1,23 @@
 const API_URL = "http://localhost:8080/items";
 let inventoryData = [];
+const userId = localStorage.getItem('userId');
+if(!userId){
+    window.location.href = 'login.html';
+}
 
 // Load initial items when page loads
 document.addEventListener("DOMContentLoaded", fetchItems);
 
 // Fetch from Java backend
 async function fetchItems() {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-User-ID' : userId
+        }
+    });
+
     inventoryData = await response.json();
 
     const tableBody = document.getElementById("inventoryTable");
@@ -68,7 +79,10 @@ document.getElementById("addItemForm").addEventListener("submit", async (e) => {
 
     await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+            "Content-Type": "application/json",
+            "X-User-ID": userId
+        },
         body: JSON.stringify(newItem)
     });
 
@@ -90,7 +104,10 @@ async function saveEdit() {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "X-User-ID": userId
+            },
             body: JSON.stringify(updatedItem)
         });
 
@@ -112,7 +129,12 @@ async function saveEdit() {
 // Handle deleting items
 async function deleteItem(id) {
     if(confirm("Are you sure you want to delete this item?")) {
-        await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        await fetch(`${API_URL}/${id}`, {
+            method: "DELETE",
+            headers: {
+                "X-USER-ID": userId
+            }
+        });
         fetchItems();
     }
 }
